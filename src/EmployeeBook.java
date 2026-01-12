@@ -69,19 +69,13 @@ public class EmployeeBook {
     }
 }
 
-        public void indexSalaryByDepartment ( int department, double percent){
-            for (Employee e : employees) {
-                if (e == null) {
-                    break;
-                }
-                if (e.getDepartment() != department) {
-                    continue;
-                }
-
-                double newSalary = e.getSalary() * (1 + percent / 100.0);
-                e.setSalary(newSalary);
-            }
+    public void indexSalaryByDepartment(int department, double percent) {
+        for (Employee e : employees) {
+            if (e == null) break;
+            if (e.getDepartment() != department) continue;
+            e.setSalary((int) (e.getSalary() * (1 + percent /100.0)));
         }
+    }
 
         public void findFirstEmployeeByDepartmentAndSalary ( int department, double minSalary){
             for (int i = 0; i < employees.length; i++) {
