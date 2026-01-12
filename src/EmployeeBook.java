@@ -1,14 +1,29 @@
 public class EmployeeBook {
     private Employee[] employees = new Employee[10];
 
-    public void addEmployee(Employee employee) {
+    public boolean addEmployee(Employee employee) {
         for (int i = 0; i < employees.length; i++) {
             if (employees[i] == null) {
                 employees[i] = employee;
-                return;
+                return false;
             }
         }
-        System.out.println("Подсчет сотрудников окончен");
+        return false;
+    }
+    public Employee getEmployeeById(int id) {
+        for (Employee e : employees) {
+            if (e == null) break;
+            if (e.getId() == id) return e;
+        }
+        return null;
+    }
+
+    public void printAllEmployees() {
+        for (Employee e : employees) {
+            if (e != null) {
+                System.out.println(e.toString());
+            }
+        }
     }
 
     public double getAverageSalary() {
@@ -108,16 +123,8 @@ public class EmployeeBook {
             }
             return false;
         }
-        public boolean addEmployee(Employee employee) {
-        for (int i = 0; i < employees.length; i++) {
-            if (employees[i] == null) {  // первая свободная ячейка
-                employees[i] = employee;
-                return true;
-            }
-        }
-        // все ячейки заняты
-        return false;
-    }
 
-    }
+}
+
+
 
